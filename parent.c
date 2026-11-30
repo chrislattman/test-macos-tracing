@@ -40,8 +40,10 @@ int main(void)
         printf("Register rbp = 0x%llx\n", reg_state.__rbp);
         vm_read(child_task_port, reg_state.__rbp - 4, sizeof(int), &data, &size);
         printf("arg1 = *(rbp - 4) = %d\n", *((int *) data));
+        vm_deallocate(mach_task_self(), data, size);
         vm_read(child_task_port, reg_state.__rbp - 8, sizeof(int), &data, &size);
         printf("arg2 = *(rbp - 8) = %d\n", *((int *) data));
+        vm_deallocate(mach_task_self(), data, size);
         vm_write(child_task_port, reg_state.__rbp - 4, (vm_offset_t) &value, sizeof(int));
 #elif defined(__aarch64__)
         sc = ARM_THREAD_STATE64_COUNT;
@@ -49,8 +51,10 @@ int main(void)
         printf("Register sp = 0x%llx\n", reg_state.__sp);
         vm_read(child_task_port, reg_state.__sp + 12, sizeof(int), &data, &size);
         printf("arg1 = *(sp + 12) = %d\n", *((int *) data));
+        vm_deallocate(mach_task_self(), data, size);
         vm_read(child_task_port, reg_state.__sp + 8, sizeof(int), &data, &size);
         printf("arg2 = *(sp + 8) = %d\n", *((int *) data));
+        vm_deallocate(mach_task_self(), data, size);
         vm_write(child_task_port, reg_state.__sp + 12, (vm_offset_t) &value, sizeof(int));
 #endif
         // ptrace(PT_STEP, pid, (caddr_t) 1, 0);
